@@ -30,13 +30,13 @@ body {
 
 /* عکس پس‌زمینه برای حالت تیره (Dark Mode) */
 body:not(.light-mode) {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center fixed;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_WildernessBound_.Net_2058x1440.png') no-repeat center center fixed;
     background-size: cover;
 }
 
 /* عکس پس‌زمینه برای حالت روز (Light Mode) */
 body.light-mode {
-    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('') no-repeat center center fixed;
     background-size: cover;
 }
 
@@ -118,7 +118,7 @@ header nav ul li a:hover {
 
 /* بخش معرفی */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80') no-repeat center center / cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center / cover;
     text-align: center;
     padding: 6rem 1rem;
     color: #fff;
