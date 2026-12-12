@@ -30,13 +30,13 @@ body {
 
 /* عکس پس‌زمینه برای حالت تیره (Dark Mode) */
 body:not(.light-mode) {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('images/nightttttttttttttttttt.jfif') no-repeat center center fixed;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://www.google.com/imgres?q=minecraft%20night%204k%20wallpaper&imgurl=https%3A%2F%2Fwww.tiktok.com%2Fapi%2Fimg%2F%3FitemId%3D7707122259118296372%26location%3D0%26aid%3D1988&imgrefurl=https%3A%2F%2Fwww.tiktok.com%2Fdiscover%2Fminecraft-hd-wallpaper&docid=9Ld2GKfROsIevM&tbnid=Y2xytSQvWk5uuM&vet=12ahUKEwi1-ou25s6YAxUrTaQEHYdLK8cQnPAOegUIpQMQAA..i&w=1080&h=1920&hcb=2&ved=2ahUKEwi1-ou25s6YAxUrTaQEHYdLK8cQnPAOegUIpQMQAA') no-repeat center center fixed;
     background-size: cover;
 }
 
 /* عکس پس‌زمینه برای حالت روز (Light Mode) */
 body.light-mode {
-    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('images/Minecraft_WildernessBound_.Net_2058x1440.png') no-repeat center center fixed;
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/software/wallpapers_wilderness_bound_drop.zip') no-repeat center center fixed;
     background-size: cover;
 }
 
@@ -118,7 +118,7 @@ header nav ul li a:hover {
 
 /* بخش معرفی */
 .hero {
-    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('images/Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center/cover;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/software/wallpapers_deep_freeze_drop.zip') no-repeat center center/cover;
     text-align: center;
     padding: 6rem 1rem;
     color: #fff;
