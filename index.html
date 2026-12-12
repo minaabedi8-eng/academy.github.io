@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی تخصصی ماینکرفت</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- اضافه کردن کتابخانه انیمیشن AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* استایل برای قفل کردن بخش‌ها قبل از ثبت‌نام یا ورود */
+        .locked-section {
+            position: relative;
+            filter: blur(4px);
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.6;
+            transition: all 0.5s ease;
+        }
+        .lock-banner {
+            background: rgba(255, 152, 0, 0.15);
+            border: 1px solid #ff9800;
+            color: #ff9800;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem auto 2rem auto;
+            max-width: 800px;
+            font-weight: bold;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #444;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: -2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- منوی بالا -->
+    <header>
+        <div class="container header-container">
+            <h1 class="logo">آکادمی ماینکرفت</h1>
+            <div class="header-right">
+                <button class="theme-toggle" id="theme-toggle" title="تغییر تم">☀️</button>
+                <div class="menu-toggle" id="mobile-menu">☰</div>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#tutorials">آموزش‌ها</a></li>
+                    <li><a href="#iran-servers">سرورهای ایران</a></li>
+                    <li><a href="#plugins">پلاگین‌ها</a></li>
+                    <li><a href="#register" id="nav-register-link">ورود / ثبت‌نام</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش معرفی (Hero) -->
+    <section id="home" class="hero" data-aos="fade-in">
+        <div class="container hero-container">
+            <h2>دنیای خودت رو در ماینکرفت بساز!</h2>
+            <p>آموزش حرفه‌ای ساخت سرور، نصب ماد و ریسورس‌پک، و معرفی برترین سرورهای ایرانی.</p>
+            <a href="#register" class="btn" id="hero-btn">همین حالا وارد شو یا ثبت‌نام کن</a>
+        </div>
+    </section>
+
+    <!-- پیام هشدار قفل بودن محتوا -->
+    <div class="container" id="lock-warning">
+        <div class="lock-banner">
+            🔒 محتوای آموزشی، سرورها و پلاگین‌ها قفل است! برای باز شدن کامل سایت، لطفاً ابتدا وارد حساب کاربری خود شوید یا ثبت‌نام کنید.
+        </div>
+    </div>
+
+    <!-- بخش آموزش‌ها -->
+    <section id="tutorials" class="tutorials locked-section">
+        <div class="container" data-aos="fade-up">
+            <h3>آموزش‌های کلیدی ماینکرفت</h3>
+            <div class="tutorial-grid">
+                
+                <a href="online-tutorial.html" class="tutorial-card-link">
+                    <div class="tutorial-card">
+                        <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
+                            <img src="images/minecraft server.jfif" alt="آموزش ماینکرفت آنلاین" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h4>آموزش رفتن توی ماینکرفت آنلاین</h4>
+                        <p>چطور به سرورهای مختلف متصل بشیم، اکانت بسازیم و با دوستانمون بازی کنیم.</p>
+                        <span class="card-btn">تماشای ویدیو و آموزش 🎬</span>
+                    </div>
+                </a>
+
+                <a href="server-tutorial.html" class="tutorial-card-link">
+                    <div class="tutorial-card">
+                        <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
+                            <img src="images/Aternos.png" alt="آموزش ساخت سرور" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h4>آموزش ساخت سرور</h4>
+                        <p>راه‌اندازی سرور شخصی (رایگان و هاست‌شده) برای بازی با دوستان بدون لگ.</p>
+                        <span class="card-btn">مشاهده آموزش و لینک اترنوس 🎬</span>
+                    </div>
+                </a>
+
+                <a href="mod-tutorial.html" class="tutorial-card-link">
+                    <div class="tutorial-card">
+                        <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
+                            <img src="images/images (8).jfif" alt="آموزش دانلود و نصب ماد" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h4>آموزش دانلود و نصب ماد و ریسورس‌پک</h4>
+                        <p>چطور مادها و ریسورس‌پک‌ها را از سایت‌های معتبر دانلود و روی بازی نصب کنیم.</p>
+                        <span class="card-btn">تماشای ویدیو و آموزش 🎬</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۳ سرور برتر ماینکرفت ایران -->
+    <section id="iran-servers" class="tutorials locked-section" style="padding-top: 0;">
+        <div class="container" data-aos="fade-up">
+            <h3>برترین سرورهای ماینکرفت ایران 🇮🇷</h3>
+            <p style="text-align: center; margin-bottom: 2rem; opacity: 0.8;">
+                وضعیت آنلاین بودن و تعداد پلیرها به صورت زنده از سرورها استعلام می‌شود.
+            </p>
+            <div class="tutorial-grid">
+                
+                <!-- سرور اول: تیرکس ماین -->
+                <div class="tutorial-card" style="border-top-color: #4caf50;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0;">TrexMine (تیرکس‌ماین)</h4>
+                        <span id="status-trex" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 12px; background: #333; color: #aaa;">در حال بررسی...</span>
+                    </div>
+                    <p>بزرگ‌ترین نتورک ایرانی با گیم‌مودهای BedWars، SkyBlock و Survival.</p>
+                    <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px; margin: 12px 0; font-family: monospace; text-align: center; direction: ltr;">
+                        play.trexmine.com
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="copyServerIP('play.trexmine.com', this)" class="card-btn" style="flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://trexmine.com" target="_blank" class="card-btn" style="flex: 1; background: #2e7d32; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                    </div>
+                </div>
+
+                <!-- سرور دوم: گیم آپ -->
+                <div class="tutorial-card" style="border-top-color: #2196f3;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0;">GameUP (گیم‌آپ)</h4>
+                        <span id="status-gameup" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 12px; background: #333; color: #aaa;">در حال بررسی...</span>
+                    </div>
+                    <p>محبوب‌ترین سرور ایرانی برای PvP، سروایول و مینی‌گیم‌های رقابتی.</p>
+                    <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px; margin: 12px 0; font-family: monospace; text-align: center; direction: ltr;">
+                        play.gameup.ir
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="copyServerIP('play.gameup.ir', this)" class="card-btn" style="background: #2196f3; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://gameup.ir" target="_blank" class="card-btn" style="background: #1565c0; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                    </div>
+                </div>
+
+                <!-- سرور سوم: گان مکس -->
+                <div class="tutorial-card" style="border-top-color: #ff9800;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0;">GunMax (گان‌مکس)</h4>
+                        <span id="status-gunmax" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 12px; background: #333; color: #aaa;">در حال بررسی...</span>
+                    </div>
+                    <p>سرور تخصصی Survival، Roleplay و نبردهای گروهی با پینگ پایین.</p>
+                    <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px; margin: 12px 0; font-family: monospace; text-align: center; direction: ltr;">
+                        play.gunmax.org
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="copyServerIP('play.gunmax.org', this)" class="card-btn" style="background: #ff9800; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://gunmax.org" target="_blank" class="card-btn" style="background: #e65100; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش پلاگین‌های ماینکرفت -->
+    <section id="plugins" class="plugins-section locked-section">
+        <div class="container" data-aos="fade-up">
+            <h3>آشنایی با پلاگین‌های کاربردی ماینکرفت</h3>
+            <div class="plugin-list">
+                <div class="plugin-item">
+                    <h4>WorldGuard</h4>
+                    <p>برای محافظت از منطقه‌ها، جلوگیری از گریم و ساختن ناحیه‌های امن در سرور.</p>
+                </div>
+                <div class="plugin-item">
+                    <h4>LuckPerms</h4>
+                    <p>سیستم قدرتمند مدیریت دسترسی‌ها و مقام‌ها (Rank) برای ادمین‌ها و بازیکنان.</p>
+                </div>
+                <div class="plugin-item">
+                    <h4>EssentialsX</h4>
+                    <p>پلاگین پایه و ضروری که دستورات کاربردی مثل تپ‌تپ، پول، و کیت‌ها را به سرور اضافه می‌کند.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ورود و ثبت‌نام با رمز عبور -->
+    <section id="register" class="register-section">
+        <div class="container" data-aos="zoom-in">
+            <div class="form-box">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-register-btn" onclick="switchAuthTab('register')">ثبت‌نام جدید</button>
+                    <button class="auth-tab" id="tab-login-btn" onclick="switchAuthTab('login')">ورود به حساب</button>
+                </div>
+                
+                <h3 id="form-title">ثبت‌نام با اسم مستعار و رمز عبور</h3>
+                
+                <!-- فرم ثبت‌نام -->
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="nickname">اسم مستعار (نام کاربری):</label>
+                        <input type="text" id="nickname" placeholder="مثال: Steve_Gamer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">رمز عبور:</label>
+                        <input type="password" id="password" placeholder="رمز عبور خود را وارد کنید" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">تکرار رمز عبور:</label>
+                        <input type="password" id="confirm-password" placeholder="مجدداً رمز عبور را وارد کنید" required>
+                    </div>
+                    <button type="submit" class="btn submit-btn">ثبت‌نام ✅</button>
+                </form>
+
+                <!-- فرم ورود -->
+                <form id="loginForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="login-nickname">اسم مستعار:</label>
+                        <input type="text" id="login-nickname" placeholder="اسم مستعار خود را وارد کنید" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">رمز عبور:</label>
+                        <input type="password" id="login-password" placeholder="رمز عبور خود را وارد کنید" required>
+                    </div>
+                    <button type="submit" class="btn submit-btn" style="background: #2196f3;">ورود به حساب 🚀</button>
+                </form>
+
+                <!-- پیام موفقیت -->
+                <div id="registered-message" style="display: none; text-align: center; padding: 1rem 0;">
+                    <p style="color: #4caf50; font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem;" id="welcome-user-text"></p>
+                    <button id="logout-btn" class="btn" style="background: #d32f2f; font-size: 0.85rem; padding: 0.5rem 1rem;">خروج از حساب</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>تمامی حقوق محفوظ است &copy; 2026 | آکادمی ماینکرفت</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const savedTheme = localStorage.getItem('theme');
+        const themeToggle = document.getElementById('theme-toggle');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        mobileMenu.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            } else {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        });
+
+        const registrationForm = document.getElementById('registrationForm');
+        const loginForm = document.getElementById('loginForm');
+        const registeredMessage = document.getElementById('registered-message');
+        const tutorialsSection = document.getElementById('tutorials');
+        const iranServersSection = document.getElementById('iran-servers');
+        const pluginsSection = document.getElementById('plugins');
+        const lockWarning = document.getElementById('lock-warning');
+        const authTabs = document.querySelector('.auth-tabs');
+
+        function switchAuthTab(type) {
+            const regBtn = document.getElementById('tab-register-btn');
+            const logBtn = document.getElementById('tab-login-btn');
+            const formTitle = document.getElementById('form-title');
+
+            if (type === 'register') {
+                regBtn.classList.add('active');
+                logBtn.classList.remove('active');
+                registrationForm.style.display = 'block';
+                loginForm.style.display = 'none';
+                formTitle.textContent = 'ثبت‌نام با اسم مستعار و رمز عبور';
+            } else {
+                logBtn.classList.add('active');
+                regBtn.classList.remove('active');
+                loginForm.style.display = 'block';
+                registrationForm.style.display = 'none';
+                formTitle.textContent = 'ورود به حساب کاربری';
+            }
+        }
+
+        function unlockWebsite(nickname) {
+            tutorialsSection.classList.remove('locked-section');
+            iranServersSection.classList.remove('locked-section');
+            pluginsSection.classList.remove('locked-section');
+            lockWarning.style.display = 'none';
+            
+            authTabs.style.display = 'none';
+            registrationForm.style.display = 'none';
+            loginForm.style.display = 'none';
+            registeredMessage.style.display = 'block';
+            
+            document.getElementById('form-title').textContent = 'حساب کاربری شما';
+            document.getElementById('welcome-user-text').textContent = `سلام ${nickname} عزیز! خوش برگشتی به آکادمی ماینکرفت 🎉`;
+            document.getElementById('hero-btn').textContent = 'مشاهده آموزش‌ها';
+            document.getElementById('hero-btn').href = '#tutorials';
+            document.getElementById('nav-register-link').textContent = nickname;
+        }
+
+        const savedUser = localStorage.getItem('mc_nickname');
+        if (savedUser) {
+            unlockWebsite(savedUser);
+        }
+
+        function copyServerIP(ip, btnElement) {
+            navigator.clipboard.writeText(ip).then(() => {
+                const originalText = btnElement.textContent;
+                btnElement.textContent = 'کپی شد! ✅';
+                setTimeout(() => btnElement.textContent = originalText, 2000);
+            });
+        }
+
+        async function checkServerStatus(ip, elementId) {
+            const badge = document.getElementById(elementId);
+            try {
+                const response = await fetch(`https://api.mcsrvstat.us/3/${ip}`);
+                const data = await response.json();
+                if (data.online) {
+                    badge.textContent = `🟢 آنلاین (${data.players.online} پلیر)`;
+                    badge.style.background = 'rgba(76, 175, 80, 0.2)';
+                    badge.style.color = '#4caf50';
+                } else {
+                    badge.textContent = '🔴 آفلاین';
+                    badge.style.background = 'rgba(244, 67, 54, 0.2)';
+                    badge.style.color = '#f44336';
+                }
+            } catch (error) {
+                badge.textContent = '⚪ نامشخص';
+            }
+        }
+
+        checkServerStatus('play.trexmine.com', 'status-trex');
+        checkServerStatus('play.gameup.ir', 'status-gameup');
+        checkServerStatus('play.gunmax.org', 'status-gunmax');
+
+        registrationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('nickname').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                alert('رمز عبور و تکرار آن مطابقت ندارند!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nickname, password })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('mc_nickname', nickname);
+                    unlockWebsite(nickname);
+                    alert(data.message);
+                } else {
+                    alert(data.error || 'خطا در ثبت‌نام');
+                }
+            } catch (err) {
+                alert('خطا در اتصال به سرور پایتون! مطمئن شوید فایل app.py در حال اجراست.');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('login-nickname').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nickname, password })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('mc_nickname', nickname);
+                    unlockWebsite(nickname);
+                    alert(data.message);
+                } else {
+                    alert(data.error || 'نام کاربری یا رمز عبور اشتباه است.');
+                }
+            } catch (err) {
+                alert('خطا در اتصال به سرور پایتون! مطمئن شوید فایل app.py در حال اجراست.');
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('mc_nickname');
+            location.reload();
+        });
+    </script>
+</body>
+</html>
