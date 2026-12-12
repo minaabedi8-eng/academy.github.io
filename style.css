@@ -30,7 +30,7 @@ body {
 
 /* عکس پس‌زمینه برای حالت تیره (Dark Mode) */
 body:not(.light-mode) {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center fixed;
     background-size: cover;
 }
 
