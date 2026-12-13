@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="آکادمی تخصصی ماینکرفت: آموزش ساخت سرور رایگان در اترنوس، نصب ماد و ریسورس‌پک، پلاگین‌های کاربردی و معرفی برترین سرورهای ایرانی.">
     <title>آکادمی تخصصی ماینکرفت</title>
+    <!-- آیکون تب مرورگر (Favicon) هماهنگ با لوگوی سایت -->
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
     <link rel="stylesheet" href="style.css">
     <!-- اضافه کردن کتابخانه انیمیشن AOS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -58,13 +61,13 @@
     <!-- منوی بالا -->
     <header>
         <div class="container header-container">
-            <div class="brand-wrap">
+            <a href="#home" class="brand-wrap">
                 <img
                     id="site-logo-img"
                     src="logo.jpeg"
                     alt="لوگوی آکادمی ماینکرفت"
                     class="brand-logo-img"
-                    onerror="handleLogoError(this)"
+                    onerror="handleLogoError(this, 'site-logo-fallback')"
                 >
                 <svg
                     id="site-logo-fallback"
@@ -74,15 +77,18 @@
                     style="display: none;"
                     aria-label="لوگوی آکادمی ماینکرفت"
                 >
-                    <rect width="40" height="40" rx="8" fill="#1b2b1d" />
+                    <rect width="40" height="40" rx="10" fill="#1b2b1d" />
                     <rect x="6" y="6" width="28" height="9" rx="2" fill="#4caf50" />
                     <rect x="6" y="15" width="28" height="19" rx="2" fill="#4e342e" />
                     <rect x="11" y="19" width="4" height="4" fill="#ff9800" />
                     <rect x="25" y="21" width="4" height="4" fill="#81c784" />
                     <text x="20" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
                 </svg>
-                <h1 class="logo">آکادمی ماینکرفت</h1>
-            </div>
+                <div class="brand-text">
+                    <h1 class="logo">آکادمی ماینکرفت</h1>
+                    <span class="logo-subtitle">آموزش، سرور و مادینگ</span>
+                </div>
+            </a>
             <div class="header-right">
                 <button type="button" class="theme-toggle" id="theme-toggle" title="تغییر تم">☀️</button>
                 <div class="menu-toggle" id="mobile-menu">☰</div>
@@ -102,6 +108,28 @@
     <!-- بخش معرفی (Hero) -->
     <section id="home" class="hero" data-aos="fade-in">
         <div class="container hero-container">
+            <img
+                id="hero-logo-img"
+                src="logo.jpeg"
+                alt="لوگوی بزرگ آکادمی ماینکرفت"
+                class="hero-logo-showcase"
+                onerror="handleLogoError(this, 'hero-logo-fallback')"
+            >
+            <svg
+                id="hero-logo-fallback"
+                class="hero-logo-showcase"
+                viewBox="0 0 80 80"
+                xmlns="http://www.w3.org/2000/svg"
+                style="display: none;"
+                aria-label="لوگوی آکادمی ماینکرفت"
+            >
+                <rect width="80" height="80" rx="18" fill="#18261a" />
+                <rect x="12" y="12" width="56" height="18" rx="4" fill="#4caf50" />
+                <rect x="12" y="30" width="56" height="38" rx="4" fill="#4e342e" />
+                <rect x="22" y="38" width="8" height="8" fill="#ff9800" />
+                <rect x="50" y="42" width="8" height="8" fill="#81c784" />
+                <text x="40" y="58" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
+            </svg>
             <h2>دنیای خودت رو در ماینکرفت بساز!</h2>
             <p>آموزش حرفه‌ای ساخت سرور، نصب ماد و ریسورس‌پک، و معرفی برترین سرورهای ایرانی.</p>
             <div class="hero-actions">
@@ -138,7 +166,7 @@
                 <a href="server-tutorial.html" class="tutorial-card-link">
                     <div class="tutorial-card">
                         <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
-                            <img src="Aternos.png" alt="آموزش ساخت سرور" style="width: 100%; height: 140px; object-fit: cover;">
+                            <img src="Aternos.png" alt="آموزش ساخت سرور" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <h4>آموزش ساخت سرور</h4>
                         <p>راه‌اندازی سرور شخصی (رایگان و هاست‌شده) برای بازی با دوستان بدون لگ.</p>
@@ -149,7 +177,7 @@
                 <a href="mod-tutorial.html" class="tutorial-card-link">
                     <div class="tutorial-card">
                         <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
-                            <img src="images (8).jfif" alt="آموزش دانلود و نصب ماد" style="width: 100%; height: 140px; object-fit: cover;">
+                            <img src="images (8).jfif" alt="آموزش دانلود و نصب ماد" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <h4>آموزش دانلود و نصب ماد و ریسورس‌پک</h4>
                         <p>چطور مادها و ریسورس‌پک‌ها را از سایت‌های معتبر دانلود و روی بازی نصب کنیم.</p>
@@ -354,17 +382,37 @@
     <script>
         AOS.init({ duration: 800, once: true });
 
-        function handleLogoError(imgEl) {
+        function setFavicon(href) {
+            let iconLink = document.querySelector("link[rel='icon']");
+            if (!iconLink) {
+                iconLink = document.createElement('link');
+                iconLink.rel = 'icon';
+                document.head.appendChild(iconLink);
+            }
+            iconLink.href = href;
+        }
+
+        function handleLogoError(imgEl, fallbackId) {
             if (!imgEl.dataset.triedFallbackName) {
                 imgEl.dataset.triedFallbackName = '1';
                 imgEl.src = 'logo.png.jpeg';
+                setFavicon('logo.png.jpeg');
                 return;
             }
             imgEl.style.display = 'none';
-            const fallbackSvg = document.getElementById('site-logo-fallback');
+            const fallbackSvg = document.getElementById(fallbackId);
             if (fallbackSvg) {
                 fallbackSvg.style.display = 'inline-block';
             }
+            const svgDataUri = "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' +
+                '<rect width="40" height="40" rx="10" fill="#1b2b1d"/>' +
+                '<rect x="6" y="6" width="28" height="9" rx="2" fill="#4caf50"/>' +
+                '<rect x="6" y="15" width="28" height="19" rx="2" fill="#4e342e"/>' +
+                '<text x="20" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>' +
+                '</svg>'
+            );
+            setFavicon(svgDataUri);
         }
 
         const themeToggle = document.getElementById('theme-toggle');
