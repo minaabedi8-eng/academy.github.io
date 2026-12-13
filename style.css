@@ -109,6 +109,20 @@ header {
     align-items: center;
 }
 
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo-img {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+}
+
 .logo {
     font-size: 1.5rem;
     color: var(--primary-color);
@@ -187,6 +201,13 @@ header nav ul li a:hover {
     margin-bottom: 1.5rem;
 }
 
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 .btn {
     background: var(--primary-color);
     color: #fff;
@@ -204,6 +225,17 @@ header nav ul li a:hover {
     background: #388e3c;
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: none;
 }
 
 /* بخش آموزش‌ها، سرورها و پلاگین‌ها */
@@ -241,6 +273,9 @@ header nav ul li a:hover {
 .plugin-item {
     border-right: 4px solid #ff9800;
     text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .tutorial-card:hover, .plugin-item:hover {
@@ -255,6 +290,24 @@ header nav ul li a:hover {
 
 .plugin-item h4 {
     color: #ff9800;
+}
+
+.mini-copy-btn {
+    margin-top: 12px;
+    align-self: flex-start;
+    background: rgba(255, 152, 0, 0.16);
+    color: #ff9800;
+    border: 1px solid rgba(255, 152, 0, 0.45);
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.mini-copy-btn:hover {
+    background: rgba(255, 152, 0, 0.28);
 }
 
 /* استایل برای IP سرورهای ایرانی */
