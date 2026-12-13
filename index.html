@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="آکادمی تخصصی ماینکرفت: آموزش ساخت سرور رایگان در اترنوس، نصب ماد و ریسورس‌پک، پلاگین‌های کاربردی و معرفی برترین سرورهای ایرانی.">
     <title>آکادمی تخصصی ماینکرفت</title>
-    <!-- آیکون تب مرورگر (Favicon) هماهنگ با لوگوی سایت -->
+    <!-- آیکون تب مرورگر (Favicon) -->
     <link rel="icon" type="image/jpeg" href="logo.jpeg">
     <link rel="apple-touch-icon" href="logo.jpeg">
     <link rel="stylesheet" href="style.css">
@@ -62,28 +62,31 @@
     <header>
         <div class="container header-container">
             <a href="#home" class="brand-wrap">
-                <img
-                    id="site-logo-img"
-                    src="logo.jpeg"
-                    alt="لوگوی آکادمی ماینکرفت"
-                    class="brand-logo-img"
-                    onerror="handleLogoError(this, 'site-logo-fallback')"
-                >
-                <svg
-                    id="site-logo-fallback"
-                    class="brand-logo-img"
-                    viewBox="0 0 40 40"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style="display: none;"
-                    aria-label="لوگوی آکادمی ماینکرفت"
-                >
-                    <rect width="40" height="40" rx="10" fill="#1b2b1d" />
-                    <rect x="6" y="6" width="28" height="9" rx="2" fill="#4caf50" />
-                    <rect x="6" y="15" width="28" height="19" rx="2" fill="#4e342e" />
-                    <rect x="11" y="19" width="4" height="4" fill="#ff9800" />
-                    <rect x="25" y="21" width="4" height="4" fill="#81c784" />
-                    <text x="20" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
-                </svg>
+                <!-- کارت شیشه‌ای برای آیکون هدر -->
+                <div class="glass-icon-card header-glass-card">
+                    <img
+                        id="site-logo-img"
+                        src="logo.jpeg"
+                        alt="لوگوی آکادمی ماینکرفت"
+                        class="brand-logo-img"
+                        onerror="handleLogoError(this, 'site-logo-fallback')"
+                    >
+                    <svg
+                        id="site-logo-fallback"
+                        class="brand-logo-img"
+                        viewBox="0 0 40 40"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style="display: none;"
+                        aria-label="لوگوی آکادمی ماینکرفت"
+                    >
+                        <rect width="40" height="40" rx="8" fill="#1b2b1d" />
+                        <rect x="6" y="6" width="28" height="9" rx="2" fill="#4caf50" />
+                        <rect x="6" y="15" width="28" height="19" rx="2" fill="#4e342e" />
+                        <rect x="11" y="19" width="4" height="4" fill="#ff9800" />
+                        <rect x="25" y="21" width="4" height="4" fill="#81c784" />
+                        <text x="20" y="29" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
+                    </svg>
+                </div>
                 <div class="brand-text">
                     <h1 class="logo">آکادمی ماینکرفت</h1>
                     <span class="logo-subtitle">آموزش، سرور و مادینگ</span>
@@ -108,28 +111,32 @@
     <!-- بخش معرفی (Hero) -->
     <section id="home" class="hero" data-aos="fade-in">
         <div class="container hero-container">
-            <img
-                id="hero-logo-img"
-                src="logo.jpeg"
-                alt="لوگوی بزرگ آکادمی ماینکرفت"
-                class="hero-logo-showcase"
-                onerror="handleLogoError(this, 'hero-logo-fallback')"
-            >
-            <svg
-                id="hero-logo-fallback"
-                class="hero-logo-showcase"
-                viewBox="0 0 80 80"
-                xmlns="http://www.w3.org/2000/svg"
-                style="display: none;"
-                aria-label="لوگوی آکادمی ماینکرفت"
-            >
-                <rect width="80" height="80" rx="18" fill="#18261a" />
-                <rect x="12" y="12" width="56" height="18" rx="4" fill="#4caf50" />
-                <rect x="12" y="30" width="56" height="38" rx="4" fill="#4e342e" />
-                <rect x="22" y="38" width="8" height="8" fill="#ff9800" />
-                <rect x="50" y="42" width="8" height="8" fill="#81c784" />
-                <text x="40" y="58" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
-            </svg>
+            <!-- کارت شیشه‌ای سایز متوسط برای بخش هیرو -->
+            <div class="glass-icon-card hero-glass-card">
+                <img
+                    id="hero-logo-img"
+                    src="logo.jpeg"
+                    alt="لوگوی آکادمی ماینکرفت"
+                    class="hero-logo-showcase"
+                    onerror="handleLogoError(this, 'hero-logo-fallback')"
+                >
+                <svg
+                    id="hero-logo-fallback"
+                    class="hero-logo-showcase"
+                    viewBox="0 0 80 80"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style="display: none;"
+                    aria-label="لوگوی آکادمی ماینکرفت"
+                >
+                    <rect width="80" height="80" rx="14" fill="#18261a" />
+                    <rect x="12" y="12" width="56" height="18" rx="4" fill="#4caf50" />
+                    <rect x="12" y="30" width="56" height="38" rx="4" fill="#4e342e" />
+                    <rect x="22" y="38" width="8" height="8" fill="#ff9800" />
+                    <rect x="50" y="42" width="8" height="8" fill="#81c784" />
+                    <text x="40" y="58" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold" font-family="Tahoma, sans-serif">MC</text>
+                </svg>
+            </div>
+
             <h2>دنیای خودت رو در ماینکرفت بساز!</h2>
             <p>آموزش حرفه‌ای ساخت سرور، نصب ماد و ریسورس‌پک، و معرفی برترین سرورهای ایرانی.</p>
             <div class="hero-actions">
