@@ -2,7 +2,7 @@
 
 :root {
     --bg-color: #121212;
-    --card-bg: rgba(34, 38, 35, 0.82);
+    --card-bg: rgba(34, 38, 35, 0.84);
     --text-color: #f1f1f1;
     --header-bg: rgba(17, 17, 17, 0.92);
     --primary-color: #4caf50;
@@ -11,12 +11,11 @@
 
 body.light-mode {
     --bg-color: #f4f6f4;
-    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-bg: rgba(255, 255, 255, 0.94);
     --text-color: #222624;
-    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-bg: rgba(255, 255, 255, 0.95);
 }
 
-/* اصلاح مشکل: استفاده از * به جای - برای اعمال استایل عمومی به همه عناصر */
 * {
     margin: 0;
     padding: 0;
@@ -44,7 +43,7 @@ body.light-mode {
     background: radial-gradient(circle at top, #e8f5e9 0%, var(--bg-color) 65%);
 }
 
-/* اسکرول‌بار اختصاصی خفن */
+/* اسکرول‌بار اختصاصی */
 ::-webkit-scrollbar {
     width: 10px;
 }
@@ -63,8 +62,8 @@ body.light-mode {
 }
 
 .container {
-    width: 85%;
-    max-width: 1100px;
+    width: 88%;
+    max-width: 1200px;
     margin: auto;
 }
 
@@ -140,7 +139,6 @@ body.light-mode .auth-tabs {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-/* بازتاب نور مورب روی کارت شیشه‌ای */
 .glass-icon-card::after {
     content: "";
     position: absolute;
@@ -179,13 +177,11 @@ body.light-mode .glass-icon-card {
         inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
-/* کارت شیشه‌ای داخل هدر */
 .header-glass-card {
     padding: 5px;
     border-radius: 14px;
 }
 
-/* کارت شیشه‌ای داخل بخش Hero */
 .hero-glass-card {
     padding: 11px;
     border-radius: 22px;
@@ -218,7 +214,6 @@ header {
     text-decoration: none;
 }
 
-/* سایز متوسط برای آیکون هدر */
 .brand-logo-img {
     width: 46px;
     height: 46px;
@@ -257,7 +252,7 @@ header nav ul {
 }
 
 header nav ul li {
-    margin-left: 20px;
+    margin-right: 20px;
 }
 
 header nav ul li a {
@@ -271,7 +266,6 @@ header nav ul li a:hover {
     color: var(--primary-color);
 }
 
-/* دکمه تغییر حالت تم */
 .theme-toggle {
     background: none;
     border: none;
@@ -284,7 +278,6 @@ header nav ul li a:hover {
     transform: scale(1.2) rotate(15deg);
 }
 
-/* دکمه منوی همبرگری برای موبایل */
 .menu-toggle {
     display: none;
     cursor: pointer;
@@ -306,7 +299,6 @@ header nav ul li a:hover {
     align-items: center;
 }
 
-/* سایز متوسط برای آیکون بخش معرفی */
 .hero-logo-showcase {
     width: 84px;
     height: 84px;
@@ -379,7 +371,8 @@ header nav ul li a:hover {
 }
 
 .tutorial-grid, .plugin-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 20px;
 }
 
@@ -391,7 +384,6 @@ header nav ul li a:hover {
     padding: 1.5rem;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    flex: 1;
     text-align: center;
     transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s, color 0.3s;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
@@ -448,7 +440,6 @@ body.light-mode .plugin-item {
     background: rgba(255, 152, 0, 0.28);
 }
 
-/* استایل برای IP سرورهای ایرانی */
 .server-ip-box {
     background: rgba(0, 0, 0, 0.28);
     padding: 8px;
@@ -518,7 +509,6 @@ body.light-mode .form-group select {
     font-size: 1rem;
 }
 
-/* تنظیمات اکانت با جزئیات */
 .account-settings-box {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
@@ -570,7 +560,6 @@ body.light-mode .account-meta {
     filter: brightness(1.08);
 }
 
-/* فوتر */
 footer {
     background: rgba(17, 17, 17, 0.95);
     color: #9e9e9e;
@@ -579,8 +568,11 @@ footer {
     border-top: 1px solid #333;
 }
 
-/* مدیا کوئری برای واکنش‌گرا شدن در موبایل */
 @media (max-width: 768px) {
+    body:not(.light-mode) {
+        background-attachment: scroll;
+    }
+
     .brand-logo-img {
         width: 40px;
         height: 40px;
@@ -589,10 +581,6 @@ footer {
     .hero-logo-showcase {
         width: 72px;
         height: 72px;
-    }
-
-    .tutorial-grid, .plugin-list {
-        flex-direction: column;
     }
 
     .menu-toggle {
@@ -612,7 +600,7 @@ footer {
     }
 
     header nav.active {
-        max-height: 300px;
+        max-height: 320px;
     }
 
     header nav ul {
@@ -626,11 +614,9 @@ footer {
     }
 }
 
-/* استایل برای لینک‌دار کردن کارت‌های آموزشی */
 .tutorial-card-link {
     text-decoration: none;
     color: inherit;
-    flex: 1;
     display: flex;
 }
 
@@ -641,7 +627,6 @@ footer {
     justify-content: space-between;
 }
 
-/* استایل دکمه داخل کارت */
 .card-btn {
     display: inline-block;
     margin-top: 15px;
