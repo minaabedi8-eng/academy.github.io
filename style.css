@@ -92,6 +92,53 @@ body.light-mode {
     margin-bottom: -2px;
 }
 
+/* ===================================================
+   استایل کارت شیشه‌ای برای آیکون‌ها (Glassmorphism)
+   =================================================== */
+.glass-icon-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-mode .glass-icon-card {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1.5px solid rgba(76, 175, 80, 0.45);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.glass-icon-card:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: rgba(76, 175, 80, 0.8);
+    box-shadow:
+        0 10px 28px rgba(76, 175, 80, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* کارت شیشه‌ای داخل هدر */
+.header-glass-card {
+    padding: 5px;
+    border-radius: 14px;
+}
+
+/* کارت شیشه‌ای داخل بخش Hero */
+.hero-glass-card {
+    padding: 10px;
+    border-radius: 22px;
+    margin-bottom: 1.4rem;
+    background: rgba(255, 255, 255, 0.14);
+}
+
 /* هدر */
 header {
     background: var(--header-bg);
@@ -112,22 +159,17 @@ header {
 .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     text-decoration: none;
 }
 
+/* سایز متوسط برای آیکون هدر */
 .brand-logo-img {
-    width: 56px;
-    height: 56px;
+    width: 46px;
+    height: 46px;
     object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid rgba(76, 175, 80, 0.75);
-    box-shadow: 0 4px 14px rgba(76, 175, 80, 0.35);
-    transition: transform 0.25s ease;
-}
-
-.brand-wrap:hover .brand-logo-img {
-    transform: scale(1.06);
+    border-radius: 10px;
+    display: block;
 }
 
 .brand-text {
@@ -136,7 +178,7 @@ header {
 }
 
 .logo {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
     line-height: 1.2;
     color: var(--primary-color);
     text-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
@@ -209,14 +251,13 @@ header nav ul li a:hover {
     align-items: center;
 }
 
+/* سایز متوسط برای آیکون بخش معرفی */
 .hero-logo-showcase {
-    width: 112px;
-    height: 112px;
+    width: 84px;
+    height: 84px;
     object-fit: cover;
-    border-radius: 22px;
-    border: 3px solid #4caf50;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(76, 175, 80, 0.45);
-    margin-bottom: 1.4rem;
+    border-radius: 15px;
+    display: block;
 }
 
 .hero h2 {
@@ -467,13 +508,13 @@ footer {
 /* مدیا کوئری برای واکنش‌گرا شدن در موبایل */
 @media (max-width: 768px) {
     .brand-logo-img {
-        width: 46px;
-        height: 46px;
+        width: 40px;
+        height: 40px;
     }
 
     .hero-logo-showcase {
-        width: 92px;
-        height: 92px;
+        width: 72px;
+        height: 72px;
     }
 
     .tutorial-grid, .plugin-list {
