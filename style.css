@@ -97,7 +97,7 @@ header {
     background: var(--header-bg);
     backdrop-filter: blur(10px);
     border-bottom: 2px solid #2e7d32;
-    padding: 1rem 0;
+    padding: 0.85rem 0;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -112,21 +112,40 @@ header {
 .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+    text-decoration: none;
 }
 
 .brand-logo-img {
-    width: 38px;
-    height: 38px;
+    width: 56px;
+    height: 56px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 12px;
+    border: 2px solid rgba(76, 175, 80, 0.75);
+    box-shadow: 0 4px 14px rgba(76, 175, 80, 0.35);
+    transition: transform 0.25s ease;
+}
+
+.brand-wrap:hover .brand-logo-img {
+    transform: scale(1.06);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
+    line-height: 1.2;
     color: var(--primary-color);
     text-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+}
+
+.logo-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-color);
+    opacity: 0.78;
 }
 
 .header-right {
@@ -180,7 +199,7 @@ header nav ul li a:hover {
 .hero {
     background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center / cover;
     text-align: center;
-    padding: 6rem 1rem;
+    padding: 5rem 1rem 6rem 1rem;
     color: #fff;
 }
 
@@ -188,6 +207,16 @@ header nav ul li a:hover {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.hero-logo-showcase {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid #4caf50;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(76, 175, 80, 0.45);
+    margin-bottom: 1.4rem;
 }
 
 .hero h2 {
@@ -437,6 +466,16 @@ footer {
 
 /* مدیا کوئری برای واکنش‌گرا شدن در موبایل */
 @media (max-width: 768px) {
+    .brand-logo-img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .hero-logo-showcase {
+        width: 92px;
+        height: 92px;
+    }
+
     .tutorial-grid, .plugin-list {
         flex-direction: column;
     }
