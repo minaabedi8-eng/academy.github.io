@@ -34,16 +34,62 @@ body:not(.light-mode) {
     background-size: cover;
 }
 
-/* عکس پس‌زمینه برای حالت روز (Light Mode) */
+/* پس‌زمینه برای حالت روز (Light Mode) */
 body.light-mode {
-    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('') no-repeat center center fixed;
-    background-size: cover;
+    background: var(--bg-color);
 }
 
 .container {
     width: 85%;
     max-width: 1100px;
     margin: auto;
+}
+
+/* استایل برای قفل کردن بخش‌ها قبل از ثبت‌نام یا ورود */
+.locked-section {
+    position: relative;
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.6;
+    transition: all 0.5s ease;
+}
+
+.lock-banner {
+    background: rgba(255, 152, 0, 0.15);
+    border: 1px solid #ff9800;
+    color: #ff9800;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 1rem auto 2rem auto;
+    max-width: 800px;
+    font-weight: bold;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #444;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-tab.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    margin-bottom: -2px;
 }
 
 /* هدر */
