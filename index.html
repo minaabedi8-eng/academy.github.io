@@ -254,4 +254,336 @@
                         <label for="login-password">رمز عبور:</label>
                         <input type="password" id="login-password" placeholder="رمز عبور خود را وارد کنید" required>
                     </div>
-                    <button type="submit" class="btn submit-btn" style="background: #219
+                    <button type="submit" class="btn submit-btn" style="background: #2196f3;">ورود به حساب 🚀</button>
+                </form>
+
+                <!-- پنل حساب کاربری و تنظیمات با جزئیات -->
+                <div id="registered-message" style="display: none;">
+                    <p style="color: #4caf50; font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem; text-align: center;" id="welcome-user-text"></p>
+
+                    <div class="account-meta">
+                        <p><strong>نام کاربری حساب:</strong> <span id="detail-username">-</span></p>
+                        <p><strong>نام بازیکن در ماینکرفت:</strong> <span id="detail-ign">تنظیم نشده</span></p>
+                        <p><strong>نسخه ترجیحی بازی:</strong> <span id="detail-edition">Java Edition</span></p>
+                        <p><strong>وضعیت ذخیره‌سازی:</strong> ذخیره محلی در مرورگر (LocalStorage)</p>
+                    </div>
+
+                    <div class="account-settings-box">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary-color);">تنظیمات پروفایل ماینکرفت</h4>
+
+                        <div class="form-group">
+                            <label for="mc-ign-input">نام درون‌بازی (Minecraft Username):</label>
+                            <input type="text" id="mc-ign-input" placeholder="مثال: Alex_MC">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mc-edition-select">نسخه اصلی بازی:</label>
+                            <select id="mc-edition-select">
+                                <option value="Java Edition">Java Edition</option>
+                                <option value="Bedrock Edition">Bedrock Edition</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="account-theme-select">تم ظاهری سایت:</label>
+                            <select id="account-theme-select">
+                                <option value="dark">تیره (Dark Mode)</option>
+                                <option value="light">روشن (Light Mode)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="save-profile-btn" class="btn submit-btn">ذخیره تنظیمات پروفایل 💾</button>
+                    </div>
+
+                    <div class="account-settings-box" id="changePasswordBox">
+                        <h4 style="margin-bottom: 1rem; color: #ff9800;">تغییر رمز عبور</h4>
+
+                        <div class="form-group">
+                            <label for="current-pass-input">رمز عبور فعلی:</label>
+                            <input type="password" id="current-pass-input" placeholder="رمز فعلی را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-pass-input">رمز عبور جدید:</label>
+                            <input type="password" id="new-pass-input" placeholder="رمز جدید را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-new-pass-input">تکرار رمز عبور جدید:</label>
+                            <input type="password" id="confirm-new-pass-input" placeholder="رمز جدید را دوباره وارد کنید">
+                        </div>
+                        <button type="button" id="save-password-btn" class="btn submit-btn" style="background: #ff9800;">به‌روزرسانی رمز عبور 🔐</button>
+                    </div>
+
+                    <div class="account-actions-row">
+                        <button type="button" id="logout-btn" class="btn" style="background: #555;">خروج از حساب</button>
+                        <button type="button" id="delete-account-btn" class="btn btn-danger">حذف حساب کاربری 🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>تمامی حقوق محفوظ است &copy; 2026 | آکادمی ماینکرفت</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const accountThemeSelect = document.getElementById('account-theme-select');
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.body.classList.add('light-mode');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.classList.remove('light-mode');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+            if (accountThemeSelect) {
+                accountThemeSelect.value = theme === 'light' ? 'light' : 'dark';
+            }
+        }
+
+        applyTheme(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        mobileMenu.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+            applyTheme(nextTheme);
+        });
+
+        const registrationForm = document.getElementById('registrationForm');
+        const loginForm = document.getElementById('loginForm');
+        const registeredMessage = document.getElementById('registered-message');
+        const tutorialsSection = document.getElementById('tutorials');
+        const iranServersSection = document.getElementById('iran-servers');
+        const pluginsSection = document.getElementById('plugins');
+        const lockWarning = document.getElementById('lock-warning');
+        const authTabs = document.querySelector('.auth-tabs');
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('mc_users') || '{}');
+        }
+
+        function getProfiles() {
+            return JSON.parse(localStorage.getItem('mc_profiles') || '{}');
+        }
+
+        function renderAccountDetails(nickname) {
+            const profiles = getProfiles();
+            const userProfile = profiles[nickname] || { ign: '', edition: 'Java Edition' };
+
+            document.getElementById('detail-username').textContent = nickname;
+            document.getElementById('detail-ign').textContent = userProfile.ign || 'تنظیم نشده';
+            document.getElementById('detail-edition').textContent = userProfile.edition || 'Java Edition';
+
+            document.getElementById('mc-ign-input').value = userProfile.ign || '';
+            document.getElementById('mc-edition-select').value = userProfile.edition || 'Java Edition';
+            accountThemeSelect.value = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+        }
+
+        function switchAuthTab(type) {
+            const regBtn = document.getElementById('tab-register-btn');
+            const logBtn = document.getElementById('tab-login-btn');
+            const formTitle = document.getElementById('form-title');
+
+            if (type === 'register') {
+                regBtn.classList.add('active');
+                logBtn.classList.remove('active');
+                registrationForm.style.display = 'block';
+                loginForm.style.display = 'none';
+                formTitle.textContent = 'ثبت‌نام با اسم مستعار و رمز عبور';
+            } else {
+                logBtn.classList.add('active');
+                regBtn.classList.remove('active');
+                loginForm.style.display = 'block';
+                registrationForm.style.display = 'none';
+                formTitle.textContent = 'ورود به حساب کاربری';
+            }
+        }
+
+        function unlockWebsite(nickname) {
+            tutorialsSection.classList.remove('locked-section');
+            iranServersSection.classList.remove('locked-section');
+            pluginsSection.classList.remove('locked-section');
+            lockWarning.style.display = 'none';
+
+            authTabs.style.display = 'none';
+            registrationForm.style.display = 'none';
+            loginForm.style.display = 'none';
+            registeredMessage.style.display = 'block';
+
+            document.getElementById('form-title').textContent = 'تنظیمات و جزئیات حساب کاربری';
+            document.getElementById('welcome-user-text').textContent = `سلام ${nickname} عزیز! خوش برگشتی به آکادمی ماینکرفت 🎉`;
+            document.getElementById('hero-btn').textContent = 'مشاهده آموزش‌ها';
+            document.getElementById('hero-btn').href = '#tutorials';
+            document.getElementById('nav-register-link').textContent = nickname;
+
+            renderAccountDetails(nickname);
+        }
+
+        const savedUser = localStorage.getItem('mc_nickname');
+        if (savedUser) {
+            unlockWebsite(savedUser);
+        }
+
+        function copyServerIP(ip, btnElement) {
+            navigator.clipboard.writeText(ip).then(() => {
+                const originalText = btnElement.textContent;
+                btnElement.textContent = 'کپی شد! ✅';
+                setTimeout(() => btnElement.textContent = originalText, 2000);
+            });
+        }
+
+        async function checkServerStatus(ip, elementId) {
+            const badge = document.getElementById(elementId);
+            try {
+                const response = await fetch(`https://api.mcsrvstat.us/3/${ip}`);
+                const data = await response.json();
+                if (data.online) {
+                    badge.textContent = `🟢 آنلاین (${data.players.online} پلیر)`;
+                    badge.style.background = 'rgba(76, 175, 80, 0.2)';
+                    badge.style.color = '#4caf50';
+                } else {
+                    badge.textContent = '🔴 آفلاین';
+                    badge.style.background = 'rgba(244, 67, 54, 0.2)';
+                    badge.style.color = '#f44336';
+                }
+            } catch (error) {
+                badge.textContent = '⚪ نامشخص';
+            }
+        }
+
+        checkServerStatus('play.trexmine.com', 'status-trex');
+        checkServerStatus('play.gameup.ir', 'status-gameup');
+        checkServerStatus('play.gunmax.org', 'status-gunmax');
+
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('nickname').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (!nickname || !password) {
+                alert('لطفاً نام کاربری و رمز عبور را وارد کنید.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('رمز عبور و تکرار آن مطابقت ندارند!');
+                return;
+            }
+
+            const users = getUsers();
+            if (users[nickname]) {
+                alert('این اسم مستعار قبلاً ثبت شده است. لطفاً وارد شوید یا اسم دیگری انتخاب کنید.');
+                return;
+            }
+
+            users[nickname] = password;
+            localStorage.setItem('mc_users', JSON.stringify(users));
+            localStorage.setItem('mc_nickname', nickname);
+            unlockWebsite(nickname);
+            alert('ثبت‌نام با موفقیت انجام شد!');
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('login-nickname').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const users = getUsers();
+            if (users[nickname] && users[nickname] === password) {
+                localStorage.setItem('mc_nickname', nickname);
+                unlockWebsite(nickname);
+                alert('با موفقیت وارد شدید!');
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است.');
+            }
+        });
+
+        document.getElementById('save-profile-btn').addEventListener('click', () => {
+            const currentUser = localStorage.getItem('mc_nickname');
+            if (!currentUser) return;
+
+            const ign = document.getElementById('mc-ign-input').value.trim();
+            const edition = document.getElementById('mc-edition-select').value;
+            const selectedTheme = accountThemeSelect.value;
+
+            const profiles = getProfiles();
+            profiles[currentUser] = { ign, edition };
+            localStorage.setItem('mc_profiles', JSON.stringify(profiles));
+            applyTheme(selectedTheme);
+            renderAccountDetails(currentUser);
+            alert('تنظیمات پروفایل با موفقیت ذخیره شد.');
+        });
+
+        document.getElementById('save-password-btn').addEventListener('click', () => {
+            const currentUser = localStorage.getItem('mc_nickname');
+            if (!currentUser) return;
+
+            const currentPassInput = document.getElementById('current-pass-input');
+            const newPassInput = document.getElementById('new-pass-input');
+            const confirmNewPassInput = document.getElementById('confirm-new-pass-input');
+
+            const currentPass = currentPassInput.value;
+            const newPass = newPassInput.value;
+            const confirmNewPass = confirmNewPassInput.value;
+
+            const users = getUsers();
+            if (!users[currentUser] || users[currentUser] !== currentPass) {
+                alert('رمز عبور فعلی اشتباه است.');
+                return;
+            }
+
+            if (newPass.length < 4) {
+                alert('رمز عبور جدید باید حداقل ۴ کاراکتر باشد.');
+                return;
+            }
+
+            if (newPass !== confirmNewPass) {
+                alert('رمز عبور جدید و تکرار آن یکسان نیستند.');
+                return;
+            }
+
+            users[currentUser] = newPass;
+            localStorage.setItem('mc_users', JSON.stringify(users));
+            currentPassInput.value = '';
+            newPassInput.value = '';
+            confirmNewPassInput.value = '';
+            alert('رمز عبور با موفقیت تغییر کرد.');
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('mc_nickname');
+            location.reload();
+        });
+
+        document.getElementById('delete-account-btn').addEventListener('click', () => {
+            const currentUser = localStorage.getItem('mc_nickname');
+            if (!currentUser) return;
+
+            const confirmed = confirm(`آیا مطمئن هستید می‌خواهید حساب "${currentUser}" را حذف کنید؟`);
+            if (!confirmed) return;
+
+            const users = getUsers();
+            const profiles = getProfiles();
+            delete users[currentUser];
+            delete profiles[currentUser];
+
+            localStorage.setItem('mc_users', JSON.stringify(users));
+            localStorage.setItem('mc_profiles', JSON.stringify(profiles));
+            localStorage.removeItem('mc_nickname');
+            alert('حساب کاربری حذف شد.');
+            location.reload();
+        });
+    </script>
+</body>
+</html>
