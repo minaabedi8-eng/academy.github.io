@@ -1,42 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+
 :root {
     --bg-color: #121212;
-    --card-bg: #2a2a2a;
+    --card-bg: rgba(34, 38, 35, 0.82);
     --text-color: #f1f1f1;
-    --header-bg: rgba(17, 17, 17, 0.95);
+    --header-bg: rgba(17, 17, 17, 0.92);
     --primary-color: #4caf50;
+    --primary-glow: rgba(76, 175, 80, 0.45);
 }
 
 body.light-mode {
-    --bg-color: #f4f4f4;
-    --card-bg: #ffffff;
-    --text-color: #333333;
-    --header-bg: rgba(255, 255, 255, 0.95);
+    --bg-color: #f4f6f4;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-color: #222624;
+    --header-bg: rgba(255, 255, 255, 0.94);
 }
 
+/* اصلاح مشکل: استفاده از * به جای - برای اعمال استایل عمومی به همه عناصر */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Tahoma, sans-serif;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
     background: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.6;
+    line-height: 1.65;
     transition: background 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
 }
 
 /* عکس پس‌زمینه برای حالت تیره (Dark Mode) */
 body:not(.light-mode) {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_WildernessBound_.Net_2058x1440.png') no-repeat center center fixed;
+    background: linear-gradient(rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.78)), url('Minecraft_WildernessBound_.Net_2058x1440.png') no-repeat center center fixed;
     background-size: cover;
 }
 
 /* پس‌زمینه برای حالت روز (Light Mode) */
 body.light-mode {
-    background: var(--bg-color);
+    background: radial-gradient(circle at top, #e8f5e9 0%, var(--bg-color) 65%);
+}
+
+/* اسکرول‌بار اختصاصی خفن */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4caf50, #2e7d32);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #66bb6a;
 }
 
 .container {
@@ -57,20 +80,26 @@ body.light-mode {
 
 .lock-banner {
     background: rgba(255, 152, 0, 0.15);
-    border: 1px solid #ff9800;
-    color: #ff9800;
-    padding: 1rem;
-    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 152, 0, 0.6);
+    color: #ffa726;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
     text-align: center;
     margin: 1rem auto 2rem auto;
     max-width: 800px;
     font-weight: bold;
+    box-shadow: 0 6px 20px rgba(255, 152, 0, 0.12);
 }
 
 .auth-tabs {
     display: flex;
     margin-bottom: 1.5rem;
-    border-bottom: 2px solid #444;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+body.light-mode .auth-tabs {
+    border-bottom-color: rgba(0, 0, 0, 0.12);
 }
 
 .auth-tab {
@@ -93,36 +122,61 @@ body.light-mode {
 }
 
 /* ===================================================
-   استایل کارت شیشه‌ای برای آیکون‌ها (Glassmorphism)
+   استایل کارت شیشه‌ای برای آیکون‌ها (Glassmorphism + Shimmer)
    =================================================== */
 .glass-icon-card {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
     box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        0 8px 24px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* بازتاب نور مورب روی کارت شیشه‌ای */
+.glass-icon-card::after {
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -120%;
+    width: 60%;
+    height: 300%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.glass-icon-card:hover::after {
+    left: 160%;
 }
 
 body.light-mode .glass-icon-card {
-    background: rgba(255, 255, 255, 0.65);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.48));
     border: 1.5px solid rgba(76, 175, 80, 0.45);
     box-shadow:
         0 6px 20px rgba(0, 0, 0, 0.1),
-        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 .glass-icon-card:hover {
-    transform: translateY(-2px) scale(1.04);
-    border-color: rgba(76, 175, 80, 0.8);
+    transform: translateY(-3px) scale(1.05);
+    border-color: rgba(102, 187, 106, 0.85);
     box-shadow:
-        0 10px 28px rgba(76, 175, 80, 0.35),
-        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        0 12px 30px var(--primary-glow),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
 /* کارت شیشه‌ای داخل هدر */
@@ -133,16 +187,17 @@ body.light-mode .glass-icon-card {
 
 /* کارت شیشه‌ای داخل بخش Hero */
 .hero-glass-card {
-    padding: 10px;
+    padding: 11px;
     border-radius: 22px;
     margin-bottom: 1.4rem;
-    background: rgba(255, 255, 255, 0.14);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(76, 175, 80, 0.08));
 }
 
 /* هدر */
 header {
     background: var(--header-bg);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 2px solid #2e7d32;
     padding: 0.85rem 0;
     position: sticky;
@@ -181,7 +236,7 @@ header {
     font-size: 1.45rem;
     line-height: 1.2;
     color: var(--primary-color);
-    text-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+    text-shadow: 0 0 12px var(--primary-glow);
 }
 
 .logo-subtitle {
@@ -226,7 +281,7 @@ header nav ul li a:hover {
 }
 
 .theme-toggle:hover {
-    transform: scale(1.2);
+    transform: scale(1.2) rotate(15deg);
 }
 
 /* دکمه منوی همبرگری برای موبایل */
@@ -239,7 +294,7 @@ header nav ul li a:hover {
 
 /* بخش معرفی */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center / cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.78)), url('Minecraft_DeepFreeze_NetWallpaper_2560x1440.png') no-repeat center center / cover;
     text-align: center;
     padding: 5rem 1rem 6rem 1rem;
     color: #fff;
@@ -263,12 +318,14 @@ header nav ul li a:hover {
 .hero h2 {
     font-size: 2.5rem;
     margin-bottom: 1rem;
-    color: var(--primary-color);
+    color: #66bb6a;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .hero p {
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.6rem;
+    max-width: 650px;
 }
 
 .hero-actions {
@@ -279,27 +336,28 @@ header nav ul li a:hover {
 }
 
 .btn {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, #4caf50, #388e3c);
     color: #fff;
     padding: 0.75rem 1.8rem;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 7px;
     font-weight: bold;
     border: none;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.35);
 }
 
 .btn:hover {
-    background: #388e3c;
+    filter: brightness(1.08);
     transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+    box-shadow: 0 8px 22px rgba(76, 175, 80, 0.5);
 }
 
 .btn-secondary {
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: none;
 }
 
@@ -327,13 +385,22 @@ header nav ul li a:hover {
 
 .tutorial-card, .plugin-item {
     background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: var(--text-color);
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     flex: 1;
     text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s, color 0.3s;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .tutorial-card,
+body.light-mode .plugin-item {
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
 }
 
 .tutorial-card {
@@ -350,7 +417,8 @@ header nav ul li a:hover {
 
 .tutorial-card:hover, .plugin-item:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: rgba(76, 175, 80, 0.4);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
 
 .tutorial-card h4, .plugin-item h4 {
@@ -368,7 +436,7 @@ header nav ul li a:hover {
     background: rgba(255, 152, 0, 0.16);
     color: #ff9800;
     border: 1px solid rgba(255, 152, 0, 0.45);
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 6px 12px;
     font-size: 0.85rem;
     font-weight: bold;
@@ -382,28 +450,33 @@ header nav ul li a:hover {
 
 /* استایل برای IP سرورهای ایرانی */
 .server-ip-box {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.28);
     padding: 8px;
-    border-radius: 6px;
+    border-radius: 8px;
     margin: 12px 0;
     font-family: monospace;
     text-align: center;
     direction: ltr;
     color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 body.light-mode .server-ip-box {
     background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
 }
 
 /* فرم ثبت‌نام */
 .form-box {
     background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 2rem;
-    border-radius: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 600px;
     margin: auto;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     transition: background 0.3s ease;
 }
 
@@ -421,21 +494,22 @@ body.light-mode .server-ip-box {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid #444;
-    background: var(--bg-color);
+    background: rgba(18, 18, 18, 0.75);
     color: var(--text-color);
-    border-radius: 5px;
+    border-radius: 7px;
     transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
 }
 
 body.light-mode .form-group input,
 body.light-mode .form-group select {
+    background: #fff;
     border: 1px solid #ccc;
 }
 
 .form-group input:focus, .form-group select:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
 }
 
 .submit-btn {
@@ -448,7 +522,7 @@ body.light-mode .form-group select {
 .account-settings-box {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #444;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     text-align: right;
 }
 
@@ -457,9 +531,9 @@ body.light-mode .account-settings-box {
 }
 
 .account-meta {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.25);
     padding: 0.9rem 1rem;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-bottom: 1.2rem;
     font-size: 0.92rem;
 }
@@ -489,17 +563,17 @@ body.light-mode .account-meta {
 }
 
 .btn-danger {
-    background: #d32f2f;
+    background: linear-gradient(135deg, #e53935, #b71c1c);
 }
 
 .btn-danger:hover {
-    background: #b71c1c;
+    filter: brightness(1.08);
 }
 
 /* فوتر */
 footer {
-    background: #111;
-    color: #888;
+    background: rgba(17, 17, 17, 0.95);
+    color: #9e9e9e;
     text-align: center;
     padding: 1.5rem 0;
     border-top: 1px solid #333;
@@ -574,12 +648,12 @@ footer {
     background: var(--primary-color);
     color: #fff;
     padding: 8px 15px;
-    border-radius: 5px;
+    border-radius: 6px;
     font-size: 0.9rem;
     font-weight: bold;
     border: none;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.2s;
 }
 
 .tutorial-card-link:hover .card-btn {
