@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="آکادمی تخصصی ماینکرفت: آموزش ساخت سرور رایگان در اترنوس، نصب ماد و ریسورس‌پک، پلاگین‌های کاربردی و معرفی برترین سرورهای ایرانی.">
     <title>آکادمی تخصصی ماینکرفت</title>
     <link rel="stylesheet" href="style.css">
     <!-- اضافه کردن کتابخانه انیمیشن AOS -->
@@ -59,7 +60,7 @@
         <div class="container header-container">
             <h1 class="logo">آکادمی ماینکرفت</h1>
             <div class="header-right">
-                <button class="theme-toggle" id="theme-toggle" title="تغییر تم">☀️</button>
+                <button type="button" class="theme-toggle" id="theme-toggle" title="تغییر تم">☀️</button>
                 <div class="menu-toggle" id="mobile-menu">☰</div>
             </div>
             <nav id="nav-menu">
@@ -95,7 +96,7 @@
         <div class="container" data-aos="fade-up">
             <h3>آموزش‌های کلیدی ماینکرفت</h3>
             <div class="tutorial-grid">
-                
+
                 <a href="online-tutorial.html" class="tutorial-card-link">
                     <div class="tutorial-card">
                         <div style="width: 100%; height: 140px; background: #333; border-radius: 6px; overflow: hidden; margin-bottom: 12px;">
@@ -141,7 +142,7 @@
                 وضعیت آنلاین بودن و تعداد پلیرها به صورت زنده از سرورها استعلام می‌شود.
             </p>
             <div class="tutorial-grid">
-                
+
                 <!-- سرور اول: تیرکس ماین -->
                 <div class="tutorial-card" style="border-top-color: #4caf50;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -153,8 +154,8 @@
                         play.trexmine.com
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <button onclick="copyServerIP('play.trexmine.com', this)" class="card-btn" style="flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
-                        <a href="https://trexmine.com" target="_blank" class="card-btn" style="flex: 1; background: #2e7d32; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                        <button type="button" onclick="copyServerIP('play.trexmine.com', this)" class="card-btn" style="flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://trexmine.com" target="_blank" rel="noopener noreferrer" class="card-btn" style="flex: 1; background: #2e7d32; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
                     </div>
                 </div>
 
@@ -169,8 +170,8 @@
                         play.gameup.ir
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <button onclick="copyServerIP('play.gameup.ir', this)" class="card-btn" style="background: #2196f3; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
-                        <a href="https://gameup.ir" target="_blank" class="card-btn" style="background: #1565c0; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                        <button type="button" onclick="copyServerIP('play.gameup.ir', this)" class="card-btn" style="background: #2196f3; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://gameup.ir" target="_blank" rel="noopener noreferrer" class="card-btn" style="background: #1565c0; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
                     </div>
                 </div>
 
@@ -185,8 +186,8 @@
                         play.gunmax.org
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <button onclick="copyServerIP('play.gunmax.org', this)" class="card-btn" style="background: #ff9800; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
-                        <a href="https://gunmax.org" target="_blank" class="card-btn" style="background: #e65100; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
+                        <button type="button" onclick="copyServerIP('play.gunmax.org', this)" class="card-btn" style="background: #ff9800; flex: 1; border: none; cursor: pointer;">کپی IP 📋</button>
+                        <a href="https://gunmax.org" target="_blank" rel="noopener noreferrer" class="card-btn" style="background: #e65100; flex: 1; text-decoration: none; text-align: center; display: inline-block;">ورود به سایت 🌐</a>
                     </div>
                 </div>
 
@@ -220,12 +221,12 @@
         <div class="container" data-aos="zoom-in">
             <div class="form-box">
                 <div class="auth-tabs">
-                    <button class="auth-tab active" id="tab-register-btn" onclick="switchAuthTab('register')">ثبت‌نام جدید</button>
-                    <button class="auth-tab" id="tab-login-btn" onclick="switchAuthTab('login')">ورود به حساب</button>
+                    <button type="button" class="auth-tab active" id="tab-register-btn" onclick="switchAuthTab('register')">ثبت‌نام جدید</button>
+                    <button type="button" class="auth-tab" id="tab-login-btn" onclick="switchAuthTab('login')">ورود به حساب</button>
                 </div>
-                
+
                 <h3 id="form-title">ثبت‌نام با اسم مستعار و رمز عبور</h3>
-                
+
                 <!-- فرم ثبت‌نام -->
                 <form id="registrationForm">
                     <div class="form-group">
@@ -259,7 +260,7 @@
                 <!-- پیام موفقیت -->
                 <div id="registered-message" style="display: none; text-align: center; padding: 1rem 0;">
                     <p style="color: #4caf50; font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem;" id="welcome-user-text"></p>
-                    <button id="logout-btn" class="btn" style="background: #d32f2f; font-size: 0.85rem; padding: 0.5rem 1rem;">خروج از حساب</button>
+                    <button type="button" id="logout-btn" class="btn" style="background: #d32f2f; font-size: 0.85rem; padding: 0.5rem 1rem;">خروج از حساب</button>
                 </div>
             </div>
         </div>
@@ -329,12 +330,12 @@
             iranServersSection.classList.remove('locked-section');
             pluginsSection.classList.remove('locked-section');
             lockWarning.style.display = 'none';
-            
+
             authTabs.style.display = 'none';
             registrationForm.style.display = 'none';
             loginForm.style.display = 'none';
             registeredMessage.style.display = 'block';
-            
+
             document.getElementById('form-title').textContent = 'حساب کاربری شما';
             document.getElementById('welcome-user-text').textContent = `سلام ${nickname} عزیز! خوش برگشتی به آکادمی ماینکرفت 🎉`;
             document.getElementById('hero-btn').textContent = 'مشاهده آموزش‌ها';
@@ -378,59 +379,51 @@
         checkServerStatus('play.gameup.ir', 'status-gameup');
         checkServerStatus('play.gunmax.org', 'status-gunmax');
 
-        registrationForm.addEventListener('submit', async (e) => {
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('mc_users') || '{}');
+        }
+
+        registrationForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const nickname = document.getElementById('nickname').value.trim();
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (!nickname || !password) {
+                alert('لطفاً نام کاربری و رمز عبور را وارد کنید.');
+                return;
+            }
 
             if (password !== confirmPassword) {
                 alert('رمز عبور و تکرار آن مطابقت ندارند!');
                 return;
             }
 
-            try {
-                const response = await fetch('http://127.0.0.1:5000/register', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nickname, password })
-                });
-                const data = await response.json();
-
-                if (response.ok) {
-                    localStorage.setItem('mc_nickname', nickname);
-                    unlockWebsite(nickname);
-                    alert(data.message);
-                } else {
-                    alert(data.error || 'خطا در ثبت‌نام');
-                }
-            } catch (err) {
-                alert('خطا در اتصال به سرور پایتون! مطمئن شوید فایل app.py در حال اجراست.');
+            const users = getUsers();
+            if (users[nickname]) {
+                alert('این اسم مستعار قبلاً ثبت شده است. لطفاً وارد شوید یا اسم دیگری انتخاب کنید.');
+                return;
             }
+
+            users[nickname] = password;
+            localStorage.setItem('mc_users', JSON.stringify(users));
+            localStorage.setItem('mc_nickname', nickname);
+            unlockWebsite(nickname);
+            alert('ثبت‌نام با موفقیت انجام شد!');
         });
 
-        loginForm.addEventListener('submit', async (e) => {
+        loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const nickname = document.getElementById('login-nickname').value.trim();
             const password = document.getElementById('login-password').value;
 
-            try {
-                const response = await fetch('http://127.0.0.1:5000/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nickname, password })
-                });
-                const data = await response.json();
-
-                if (response.ok) {
-                    localStorage.setItem('mc_nickname', nickname);
-                    unlockWebsite(nickname);
-                    alert(data.message);
-                } else {
-                    alert(data.error || 'نام کاربری یا رمز عبور اشتباه است.');
-                }
-            } catch (err) {
-                alert('خطا در اتصال به سرور پایتون! مطمئن شوید فایل app.py در حال اجراست.');
+            const users = getUsers();
+            if (users[nickname] && users[nickname] === password) {
+                localStorage.setItem('mc_nickname', nickname);
+                unlockWebsite(nickname);
+                alert('با موفقیت وارد شدید!');
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است.');
             }
         });
 
