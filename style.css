@@ -321,6 +321,58 @@ body.light-mode .form-group select {
     font-size: 1rem;
 }
 
+/* تنظیمات اکانت با جزئیات */
+.account-settings-box {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #444;
+    text-align: right;
+}
+
+body.light-mode .account-settings-box {
+    border-top-color: #ddd;
+}
+
+.account-meta {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+}
+
+body.light-mode .account-meta {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.account-meta p {
+    margin-bottom: 0.4rem;
+}
+
+.account-meta p:last-child {
+    margin-bottom: 0;
+}
+
+.account-actions-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.account-actions-row .btn {
+    flex: 1;
+    min-width: 140px;
+}
+
+.btn-danger {
+    background: #d32f2f;
+}
+
+.btn-danger:hover {
+    background: #b71c1c;
+}
+
 /* فوتر */
 footer {
     background: #111;
