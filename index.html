@@ -27,6 +27,7 @@
                         <li><a href="#tutorials">آموزش‌ها</a></li>
                         <li><a href="#servers">سرورها</a></li>
                         <li><a href="#plugins">پلاگین‌ها</a></li>
+                        <li><a href="#commands">دستورات سریع</a></li>
                         <li><a href="#register">حساب کاربری</a></li>
                     </ul>
                 </nav>
@@ -60,6 +61,9 @@
             <div class="tutorial-grid">
                 <div class="tutorial-card">
                     <div>
+                        <div class="tutorial-thumb">
+                            <img src="minecraft-survival.jpg" alt="ساخت سرور Survival" onerror="this.src='logo.jpeg'">
+                        </div>
                         <h4>ساخت سرور Survival</h4>
                         <p>راه‌اندازی سرور پایدار با Paper، بهینه‌سازی TPS و تنظیمات امنیتی پایه.</p>
                     </div>
@@ -68,6 +72,9 @@
 
                 <div class="tutorial-card" style="border-top-color: #ff9800;">
                     <div>
+                        <div class="tutorial-thumb">
+                            <img src="minecraft-plugins.jpg" alt="پیکربندی پلاگین‌ها" onerror="this.src='logo.jpeg'">
+                        </div>
                         <h4>پیکربندی پلاگین‌ها</h4>
                         <p>نحوه نصب، ترجمه پیام‌ها و جلوگیری از تداخل پلاگین‌ها در سرورهای چندبخشی.</p>
                     </div>
@@ -76,18 +83,20 @@
 
                 <div class="tutorial-card" style="border-top-color: #2196f3;">
                     <div>
+                        <div class="tutorial-thumb">
+                            <img src="minecraft-optimize.jpg" alt="اتصال امن و بهینه‌سازی" onerror="this.src='logo.jpeg'">
+                        </div>
                         <h4>اتصال امن و بهینه‌سازی</h4>
                         <p>تنظیم ریسورس‌پک، شیدرهای سبک و رفع خطاهای رایج اتصال در نسخه‌های جدید.</p>
                     </div>
                     <a href="#servers" class="card-btn" style="background: #2196f3; text-decoration: none;">لیست سرورها</a>
                 </div>
 
-                <!-- کارت آموزش دانلود ماینکرفت در بخش آموزش‌ها -->
                 <a href="download-tutorial.html" class="tutorial-card-link">
                     <div class="tutorial-card" style="border-top-color: #00bcd4;">
                         <div>
-                            <div style="width: 100%; height: 130px; background: #262927; border-radius: 8px; overflow: hidden; margin-bottom: 12px;">
-                                <img src="minecraft server.jfif" alt="آموزش دانلود ماینکرفت" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='logo.jpeg'">
+                            <div class="tutorial-thumb">
+                                <img src="minecraft server.jfif" alt="آموزش دانلود ماینکرفت" onerror="this.src='logo.jpeg'">
                             </div>
                             <h4>آموزش دانلود ماینکرفت</h4>
                             <p>ویدیوی آموزشی دریافت و نصب بازی به همراه لینک سایت‌های معتبر و لانچرها.</p>
@@ -100,9 +109,17 @@
 
         <section id="servers" class="plugins-section">
             <h3>🌐 سرورهای ایرانی</h3>
+
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" data-filter="all">همه سرورها</button>
+                <button type="button" class="filter-btn" data-filter="java">Java Edition</button>
+                <button type="button" class="filter-btn" data-filter="bedrock">Bedrock / Crossplay</button>
+            </div>
+
             <div class="plugin-list">
-                <div class="plugin-item" style="border-right-color: #4caf50;">
+                <div class="plugin-item server-card" data-edition="bedrock" style="border-right-color: #4caf50;">
                     <div>
+                        <span class="edition-tag">Java & Bedrock</span>
                         <h4 style="color: #66bb6a;">IranSurvival Hub</h4>
                         <p>حالت Survival اقتصادی، مینی‌گیم و پشتیبانی از نسخه‌های مدرن.</p>
                         <div class="server-ip-box">play.iransurvival.ir</div>
@@ -110,8 +127,9 @@
                     <button type="button" class="mini-copy-btn" data-copy="play.iransurvival.ir" style="color: #66bb6a; border-color: rgba(76,175,80,0.45); background: rgba(76,175,80,0.15);">کپی IP سرور</button>
                 </div>
 
-                <div class="plugin-item" style="border-right-color: #2196f3;">
+                <div class="plugin-item server-card" data-edition="java" style="border-right-color: #2196f3;">
                     <div>
+                        <span class="edition-tag" style="background: rgba(33,150,243,0.16); color: #64b5f6;">Java Edition</span>
                         <h4 style="color: #64b5f6;">ParsBedwars</h4>
                         <p>رقابت‌های سریع BedWars و PvP با پینگ مناسب برای بازیکنان داخلی.</p>
                         <div class="server-ip-box">mc.parsbedwars.ir</div>
@@ -119,8 +137,9 @@
                     <button type="button" class="mini-copy-btn" data-copy="mc.parsbedwars.ir" style="color: #64b5f6; border-color: rgba(33,150,243,0.45); background: rgba(33,150,243,0.15);">کپی IP سرور</button>
                 </div>
 
-                <div class="plugin-item">
+                <div class="plugin-item server-card" data-edition="bedrock">
                     <div>
+                        <span class="edition-tag" style="background: rgba(255,152,0,0.16); color: #ffb74d;">Java & Bedrock</span>
                         <h4>PersianSkyBlock</h4>
                         <p>ساخت جزیره، ارتقای ژنراتور، کوئست‌های روزانه و بازارچه بازیکنان.</p>
                         <div class="server-ip-box">sky.persiansb.ir</div>
@@ -155,6 +174,29 @@
                         <p>پل ارتباطی استاندارد میان پلاگین‌های اقتصادی، چت و مجوزها.</p>
                     </div>
                     <button type="button" class="mini-copy-btn" data-copy="Vault">کپی نام پلاگین</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="commands" class="plugins-section">
+            <h3>⌨️ دستورات سریع و کاربردی</h3>
+            <div class="commands-grid">
+                <div class="command-card">
+                    <h4>ویرایشگر تحت وب LuckPerms</h4>
+                    <div class="command-code">/lp editor</div>
+                    <button type="button" class="mini-copy-btn" data-copy="/lp editor">کپی دستور</button>
+                </div>
+
+                <div class="command-card">
+                    <h4>بررسی سلامت و TPS سرور</h4>
+                    <div class="command-code">/tps</div>
+                    <button type="button" class="mini-copy-btn" data-copy="/tps">کپی دستور</button>
+                </div>
+
+                <div class="command-card">
+                    <h4>تنظیم نقطه اسپاون اصلی</h4>
+                    <div class="command-code">/setspawn</div>
+                    <button type="button" class="mini-copy-btn" data-copy="/setspawn">کپی دستور</button>
                 </div>
             </div>
         </section>
@@ -201,6 +243,8 @@
         </section>
     </main>
 
+    <div id="toast-notification" class="toast-notification">کپی شد!</div>
+
     <footer>
         <p>تمامی حقوق محفوظ است &copy; 2026 | آکادمی ماینکرفت</p>
     </footer>
@@ -229,6 +273,17 @@
             applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
         });
 
+        const toastEl = document.getElementById('toast-notification');
+        let toastTimer;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 1800);
+        }
+
         document.querySelectorAll('.mini-copy-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const text = btn.getAttribute('data-copy');
@@ -236,12 +291,28 @@
                 try {
                     await navigator.clipboard.writeText(text);
                     btn.textContent = 'کپی شد! ✓';
+                    showToast(`کپی شد: ${text}`);
                     setTimeout(() => {
                         btn.textContent = oldText;
                     }, 1600);
                 } catch {
                     btn.textContent = text;
                 }
+            });
+        });
+
+        // فیلتر سرورها
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const serverCards = document.querySelectorAll('.server-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                serverCards.forEach(card => {
+                    const edition = card.getAttribute('data-edition');
+                    card.style.display = (filter === 'all' || edition === filter) ? 'flex' : 'none';
+                });
             });
         });
 
@@ -258,7 +329,8 @@
         const protectedSections = [
             document.getElementById('tutorials'),
             document.getElementById('servers'),
-            document.getElementById('plugins')
+            document.getElementById('plugins'),
+            document.getElementById('commands')
         ];
 
         let mode = 'login';
@@ -312,16 +384,19 @@
             localStorage.setItem('mc_user', JSON.stringify({ username, email, edition }));
             authForm.reset();
             renderAccountState();
+            showToast(`خوش آمدید، ${username}!`);
         });
 
         logoutBtn.addEventListener('click', () => {
             localStorage.removeItem('mc_user');
             renderAccountState();
+            showToast('از حساب خارج شدید.');
         });
 
         deleteAccountBtn.addEventListener('click', () => {
             localStorage.removeItem('mc_user');
             renderAccountState();
+            showToast('حساب کاربری حذف شد.');
         });
 
         renderAccountState();
