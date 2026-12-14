@@ -44,7 +44,7 @@
             <h2>به دنیای بلوکی آکادمی ماینکرفت خوش آمدید</h2>
             <p>آموزش‌های کاربردی، معرفی سرورهای ایرانی، پلاگین‌های محبوب سرور و راهنمای دریافت امن بازی و لانچرها؛ همه در یک جا.</p>
             <div class="hero-actions">
-                <a href="download-tutorial.html" class="btn">آموزش دانلود ماینکرفت ⬇️</a>
+                <a href="#tutorials" class="btn">مشاهده آموزش‌ها</a>
                 <a href="#register" class="btn btn-secondary">ورود / ثبت‌نام</a>
             </div>
         </div>
@@ -82,6 +82,7 @@
                     <a href="#servers" class="card-btn" style="background: #2196f3; text-decoration: none;">لیست سرورها</a>
                 </div>
 
+                <!-- کارت آموزش دانلود ماینکرفت در بخش آموزش‌ها -->
                 <a href="download-tutorial.html" class="tutorial-card-link">
                     <div class="tutorial-card" style="border-top-color: #00bcd4;">
                         <div>
@@ -205,14 +206,12 @@
     </footer>
 
     <script>
-        // منوی موبایل
         const menuToggle = document.getElementById('menu-toggle');
         const mainNav = document.getElementById('main-nav');
         menuToggle.addEventListener('click', () => {
             mainNav.classList.toggle('active');
         });
 
-        // تغییر تم تاریک / روشن
         const themeToggle = document.getElementById('theme-toggle');
         function applyTheme(theme) {
             if (theme === 'light') {
@@ -230,7 +229,6 @@
             applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
         });
 
-        // دکمه‌های کپی سریع
         document.querySelectorAll('.mini-copy-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const text = btn.getAttribute('data-copy');
@@ -247,7 +245,6 @@
             });
         });
 
-        // مدیریت ورود و ثبت‌نام ساده در localStorage
         const tabLogin = document.getElementById('tab-login');
         const tabSignup = document.getElementById('tab-signup');
         const emailGroup = document.getElementById('email-group');
